@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación de Andrea</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+
+        body { 
+            overflow-x: hidden; 
+            background: linear-gradient(to bottom, #0f3d2e, #08231a, #000000);
+            background-attachment: fixed;
+            color: white; 
+            scroll-behavior: smooth; 
+        }
+
+        .section {
+            min-height: 100vh; display: flex; justify-content: center; align-items: center;
+            flex-direction: column; text-align: center; padding: 60px 20px;
+            opacity: 0; transform: translateY(30px); filter: blur(10px); transition: all 1s ease;
+            position: relative;
+        }
+        .section.visible { opacity: 1; transform: translateY(0); filter: blur(0); }
+
+        h1 { font-family: 'Great Vibes', cursive; font-size: clamp(60px, 15vw, 95px); color: #34c759; text-shadow: 2px 4px 15px rgba(0,0,0,0.9); }
+        h2 { font-size: 26px; margin-bottom: 30px; color: #34c759; letter-spacing: 3px; text-transform: uppercase; }
+
+        .spotify-player {
+            background-color: rgba(10, 30, 20, 0.9); display: flex; align-items: center;
+            padding: 12px 18px; border-radius: 50px; width: 90%; max-width: 380px;
+            margin: 30px auto; box-shadow: 0 10px 30px rgba(0,0,0,0.8); border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(8px);
+        }
+
+        .album-art img { width: 50px; height: 50px; border-radius: 6px; margin-right: 12px; object-fit: cover; }
+
+        .track-info { flex-grow: 1; text-align: left; overflow: hidden; }
+
+        .track-name { font-size: 13px; font-weight: bold; color: #fff; white-space: nowrap; }
+        .track-artist { font-size: 11px; color: #b3b3b3; }
+        .progress-container { background: #2b5c47; height: 4px; width: 100%; border-radius: 2px; margin-top: 6px; }
+        .progress-bar { background: #34c759; width: 0%; height: 100%; transition: width 0.1s linear; }
+
+        .play-btn {
+            background: #34c759; color: black; border: none; width: 42px; height: 42px;
+            border-radius: 50%; cursor: pointer; font-size: 18px; margin-left: 10px;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        .gallery-container { width: 100%; max-width: 450px; margin-top: 20px; }
+
+        .photo-card-wrapper {
+            width: 100%; height: auto; margin: 40px 0; position: relative;
+            opacity: 0; transition: all 1.2s ease-out;
+        }
+
+        .photo-card {
+            width: 100%; height: auto; object-fit: cover;
+            border: 14px solid #ffffff; 
+            border-bottom: 60px solid #ffffff; 
+            border-radius: 4px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        .from-bottom { transform: translateY(120px); opacity: 0; }
+        .reveal-bottom { opacity: 1; transform: translateY(0); }
+
+        .from-left { transform: translateY(60px) rotate(-5deg); }
+        .from-right { transform: translateY(60px) rotate(5deg); }
+
+        .photo-card-wrapper.reveal {
+            opacity: 1;
+            transform: translateY(0) rotate(0);
+        }
+
+        .btn-premium {
+            padding: 15px 30px; margin: 10px; border: 1px solid #34c759; border-radius: 30px;
+            background: transparent; color: #34c759; font-weight: bold; cursor: pointer;
+            transition: 0.3s; text-decoration: none; display: inline-block; font-size: 14px;
+        }
+
+        .btn-premium:hover { background: #34c759; color: black; }
+
+        .countdown { font-size: 32px; font-weight: bold; margin: 20px 0; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+
+        strong { color: #34c759; }
+
+    </style>
+</head>
+<body>
+
+    <div class="section">
+        <p style="letter-spacing: 5px; color: #34c759; font-size: 12px; font-weight: 700;">MIS XV AÑOS</p>
+        <h1>Andrea</h1>
+        <div class="countdown" id="reloj">00d 00h 00m 00s</div>
+
+        <div class="spotify-player">
+            <div class="album-art"><img src="portada spotify.jpg" alt="portada"></div>
+            <div class="track-info">
+                <div class="track-name">Ma Belle Evangeline</div>
+                <div class="track-artist">Playlist de Andrea</div>
+                <div class="progress-container"><div class="progress-bar" id="pBar"></div></div>
+            </div>
+            <button id="play-pause" class="play-btn">▶</button>
+            <audio id="main-audio" src="Ma Belle Evangeline.mp3"></audio> 
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>¿Me acompañas?</h2>
+        <a href="https://wa.me/51944587358?text=Confirmo%20mi%20asistencia" class="btn-premium">CONFIRMAR ASISTENCIA</a>
+        <a href="https://goo.gl/maps/tu-ubicacion" class="btn-premium">VER UBICACIÓN</a>
+    </div>
+
+    <div class="section">
+        <h2>Itinerario 🗓️</h2>
+        <div style="line-height: 2.5; font-size: 18px;">
+            <p>Recepción · <strong>6:00 PM</strong></p>
+            <p>Misa · <strong>7:00 PM</strong></p>
+            <p>Fiesta · <strong>8:30 PM</strong></p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Mis Fotos 📸</h2>
+        <div class="gallery-container">
+
+            <div class="photo-card-wrapper from-right">
+                <img src="imagen ultima 1.jpeg" class="photo-card"> 
+            </div>
+
+            <div class="photo-card-wrapper from-left">
+                <img src="imagen ultima 2.jpeg" class="photo-card">
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('main-audio');
+        const playBtn = document.getElementById('play-pause');
+        const progressBar = document.getElementById('pBar');
+
+        window.onload = () => {
+            confetti({ 
+                particleCount: 150, 
+                spread: 70, 
+                origin: { y: 0.6 }, 
+                colors: ['#0f3d2e', '#34c759'] 
+            });
+        };
+
+        playBtn.addEventListener('click', () => {
+            if (audio.paused) { audio.play(); playBtn.innerHTML = "⏸"; }
+            else { audio.pause(); playBtn.innerHTML = "▶"; }
+        });
+
+        audio.addEventListener('timeupdate', () => {
+            if (audio.duration) {
+                const pct = (audio.currentTime / audio.duration) * 100;
+                progressBar.style.width = pct + "%";
+            }
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+
+                    if(entry.target.classList.contains('from-bottom')) {
+                        entry.target.classList.add('reveal-bottom');
+                    } else {
+                        entry.target.classList.add('reveal');
+                    }
+
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.section, .photo-card-wrapper').forEach(el => observer.observe(el));
+
+        const fechaFin = new Date("Dec 25, 2026 18:00:00").getTime();
+        setInterval(() => {
+            const ahora = new Date().getTime();
+            const d = fechaFin - ahora;
+            const dias = Math.floor(d / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((d % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const min = Math.floor((d % (1000 * 60 * 60)) / (1000 * 60));
+            const seg = Math.floor((d % (1000 * 60)) / 1000);
+            document.getElementById("reloj").innerHTML = `${dias}d ${horas}h ${min}m ${seg}s`;
+        }, 1000);
+    </script>
+</body>
+</html>
